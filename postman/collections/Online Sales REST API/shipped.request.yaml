@@ -1,0 +1,13 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/v1/admin/orders/9/status
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: "{\"status\":\"shipped\"} \r\n"
+auth:
+  type: bearer
+  credentials:
+    token: "{{admin_token}}"
+order: 17000

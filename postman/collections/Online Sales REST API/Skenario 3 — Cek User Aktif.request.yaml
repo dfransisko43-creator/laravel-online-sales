@@ -1,0 +1,10 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/v1/auth/me
+method: GET
+headers:
+  Accept: application/json
+auth:
+  type: bearer
+  credentials:
+    token: 4|GFrgKGqpIqMMLPzUjci3MpY8H94Na3yE4s0YycRH036d4415
+order: 3000
