@@ -56,7 +56,7 @@
         @forelse ($products as $product)
             <article class="card">
                 @if ($product->image)
-                    <img class="thumb" src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                    <img class="thumb" src="{{ asset($product->image) }}" alt="{{ $product->name }}">
                 @else
                     <div class="thumb"></div>
                 @endif
