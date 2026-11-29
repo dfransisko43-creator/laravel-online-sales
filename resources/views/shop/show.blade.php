@@ -6,7 +6,7 @@
     <div class="card">
         <div class="grid" style="grid-template-columns:1fr 1.3fr">
             @if ($product->image)
-                <img class="thumb" style="height:340px" src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}">
+                <img class="thumb" style="height:340px" src="{{ asset($product->image) }}" alt="{{ $product->name }}">
             @else
                 <div class="thumb" style="height:340px"></div>
             @endif
@@ -25,7 +25,7 @@
 
                             <label>
                                 Jumlah
-                                <input class="input" style="maxwidth:120px" type="number" name="quantity" min="1" max="{{ $product->stock }}" value="1">
+                                <input class="input" style="max-width:120px" type="number" name="quantity" min="1" max="{{ $product->stock }}" value="1">
                             </label>
 
                             <button class="btn">Tambah ke Keranjang</button>

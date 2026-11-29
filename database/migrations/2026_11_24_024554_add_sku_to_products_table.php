@@ -8,15 +8,19 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->string('sku')->nullable()->after('id');
-        });
+        if (!Schema::hasColumn('products', 'sku')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->string('sku')->nullable()->after('id');
+            });
+        }
     }
 
     public function down(): void
     {
-        Schema::table('products', function (Blueprint $table) {
-            $table->dropColumn('sku');
-        });
+        if (Schema::hasColumn('products', 'sku')) {
+            Schema::table('products', function (Blueprint $table) {
+                $table->dropColumn('sku');
+            });
+        }
     }
 };
